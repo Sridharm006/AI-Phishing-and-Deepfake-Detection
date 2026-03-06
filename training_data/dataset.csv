@@ -1,0 +1,104 @@
+text,label,type
+"Dear Customer, your account will be suspended. Verify immediately at http://paypa1-secure.net or face permanent ban.",1,email
+"Click here to claim your prize worth $1,000,000. You have been selected. Act now before it expires!",1,email
+"URGENT: Your PayPal account has been limited. Please verify your credit card at http://paypa1-verify.tk/secure",1,email
+"Your Apple ID was used to sign in to iCloud on a new device. If this was you, you can ignore this message.",0,email
+"Your Amazon order has shipped. Estimated delivery: Tuesday. Track your package at amazon.com/orders",0,email
+"Hi team, the meeting is scheduled for 3pm tomorrow. Please bring the quarterly reports.",0,email
+"Congratulations! You've won a free iPhone. Click here to claim: http://free-iphone-winner.xyz/claim",1,email
+"FINAL NOTICE: Your bank account will be closed. Confirm your details immediately to avoid closure.",1,email
+"Your Netflix subscription expires soon. Update payment at http://netfl1x-billing.com/update",1,email
+"Hi John, just following up on the project proposal we discussed last week. Let me know your thoughts.",0,email
+"Security Alert: Unauthorized login attempt detected. Verify your identity now: http://google-secure.ml/verify",1,email
+"Your Google password was recently changed. If you did not make this change, please visit myaccount.google.com",0,email
+"Dear user, you have unclaimed funds of $5,000. Contact us urgently to claim your money today.",1,email
+"Thank you for your purchase. Your receipt is attached. Contact support@company.com for questions.",0,email
+"IRS NOTICE: You owe back taxes. Pay immediately to avoid arrest. Call 1-800-555-FAKE now.",1,email
+"Your LinkedIn connection request has been accepted. Visit linkedin.com to stay in touch.",0,email
+"WARNING: Your computer is infected with 3 viruses! Download our free scanner at system-fix.tk",1,email
+"Please review and sign the attached document by end of day. Use Adobe Sign to complete.",0,email
+"You have inherited $2.5 million from a deceased relative in Nigeria. Reply to claim your inheritance.",1,email
+"Your Dropbox document is ready to view. Click the link in this email to access it securely.",0,email
+"ACCOUNT SUSPENDED: Restore access now by providing your social security number and password.",1,email
+"Hi there, here is the invoice you requested. Payment is due within 30 days. Thank you for your business.",0,email
+"Congratulations! Our system randomly selected you for a $500 gift card. Click to redeem now!",1,email
+"Your GitHub pull request has been reviewed. 2 comments were left by reviewers.",0,email
+"LAST WARNING: Wire $500 in Bitcoin to avoid your embarrassing photos being released to contacts.",1,email
+"Your Slack workspace has new messages. Sign in to slack.com to view them.",0,email
+"Federal Agent: You are under investigation for tax fraud. Pay fine of $2000 to avoid arrest.",1,email
+"Your weekly digest from Stack Overflow: Top questions in Python, JavaScript, and more.",0,email
+"Dear Winner, your email has won 1st prize in our online lottery. Send your bank details to claim.",1,email
+"Project update: Sprint 3 completed. Velocity improved by 15% this cycle. Full report attached.",0,email
+"Microsoft Support: Your Windows license has expired. Call 1-888-555-TECH to renew now.",1,email
+"Your domain registration is expiring in 30 days. Log into your registrar to renew.",0,email
+"VERIFY NOW: Your bank account shows suspicious activity. Click: http://bank-verify.ga/secure",1,email
+"Please find attached the minutes from yesterday's board meeting for your review.",0,email
+"You have a pending package delivery. Pay customs fee of $2.50 at: http://delivery-fee.tk/pay",1,email
+"Your subscription renewal was successful. Thank you for being a valued customer.",0,email
+"URGENT: Your email storage is 99% full. Click here to expand: http://mail-storage.xyz/upgrade",1,email
+"The conference call has been rescheduled to 2pm EST. Dial-in details remain the same.",0,email
+"You have qualified for a government stimulus check. Verify SSN to receive $1,200 payment.",1,email
+"Your credit card ending in 4532 was charged $49.99. View your statement at chase.com",0,email
+"http://paypa1-secure.net/login",1,url
+"http://192.168.1.1/bank/login/verify",1,url
+"https://google.com",0,url
+"http://amaz0n-account-verify.com/update",1,url
+"https://github.com/user/repo",0,url
+"http://apple-id-suspended.xyz/restore",1,url
+"https://stackoverflow.com/questions/12345",0,url
+"http://bit.ly/x7k2msfree",1,url
+"https://microsoft.com/en-us/windows",0,url
+"http://paypal.com.phishing-site.net/secure",1,url
+"https://linkedin.com/in/username",0,url
+"http://secure-banking-login.ga/auth",1,url
+"https://amazon.com/orders",0,url
+"http://netfl1x-payment.tk/billing",1,url
+"https://youtube.com/watch?v=abc123",0,url
+"http://facebook-login-verify.ml/account",1,url
+"https://reddit.com/r/python",0,url
+"http://instagram-account-recover.xyz/verify",1,url
+"https://wikipedia.org/wiki/Python",0,url
+"http://icloud-suspended.cf/restore",1,url
+"https://dropbox.com/s/file123",0,url
+"http://ebay-account-verify.tk/login",1,url
+"https://twitter.com/user/status",0,url
+"http://free-gift-card-winner.online/claim",1,url
+"https://npmjs.com/package/express",0,url
+"Your Microsoft computer is infected! Call 1-800-555-FAKE immediately. Download fix.exe to remove virus.",1,text
+"Please review the attached quarterly report before the board meeting on Friday.",0,text
+"URGENT: Send $500 in iTunes gift cards to this address to avoid arrest by the FBI.",1,text
+"Here are the meeting notes from today's standup. Action items assigned to each team member.",0,text
+"Your computer has been hacked! Disable your antivirus and run this PowerShell script immediately.",1,text
+"The project deadline has been moved to next Thursday. Please update your timelines accordingly.",0,text
+"You won $10,000! To claim your prize, send your bank account details and a $50 processing fee.",1,text
+"I've attached the design mockups for review. Looking forward to your feedback.",0,text
+"WARNING: We have evidence of your illegal activity. Pay $1,000 in Bitcoin or we will report you.",1,text
+"Your code review has been approved. All tests passing. Ready to merge to main branch.",0,text
+"Your SSN has been compromised. Call us now and provide your credit card to restore your identity.",1,text
+"Reminder: team lunch is tomorrow at 12:30pm at the Italian place on 5th street.",0,text
+"Do not tell anyone. Send gift cards worth $200 right now. This is time-sensitive and confidential.",1,text
+"The new employee onboarding documents are ready. HR will contact you with next steps.",0,text
+"Enable macros to view this document. Your account has been frozen until you complete verification.",1,text
+"Your pull request was merged successfully. The deployment pipeline has started automatically.",0,text
+"Your social security number has been used fraudulently. Provide details to resolve: http://ssa-verify.cf",1,text
+"Looking forward to our meeting next week. I've shared the agenda on Google Drive.",0,text
+"You've been selected for a clinical trial. Send $99 registration fee and your medical history.",1,text
+"Sales report for Q3 is now available on the shared drive. Revenue up 12% year over year.",0,text
+"BANK ALERT: Unusual transaction detected on your account. Verify at: http://bank-secure.ml",1,text
+"Your subscription to Adobe Creative Cloud renews automatically on the 15th of next month.",0,text
+"Transfer $5,000 to my account immediately. Do not discuss with anyone. This is urgent.",1,text
+"Happy birthday! Hope you have a wonderful day. Let's celebrate at dinner this weekend.",0,text
+"Illegal activity detected on your IP. Pay fine online to avoid police showing up at your home.",1,text
+"The quarterly budget review meeting is confirmed for Monday at 10am in the main conference room.",0,text
+"Your Netflix account will be suspended unless you update payment info at: http://netfl1x.tk",1,text
+"We are pleased to inform you your visa application has been approved. Report date is Monday.",0,text
+"Your phone number has been used to verify suspicious accounts. Call now to prevent account theft.",1,text
+"Thanks for submitting your application. We will review it and get back to you within 5 business days.",0,text
+"DEAR VALUED CUSTOMER click here to verify http://secure-paypal.xyz your account is suspended act now",1,email
+"Hi, just checking in to see if you received my previous email about the project timeline.",0,email
+"You have won a car in our online sweepstakes! Provide credit card for shipping and handling.",1,email
+"The API documentation has been updated. Please review the breaking changes in version 3.0.",0,email
+"VERIFY YOUR ACCOUNT your password will expire click immediately http://gmail-verify.ga",1,email
+"Your cloud storage backup completed successfully. 2.3 GB backed up at 11:45 PM.",0,email
+"Your inheritance of $3.8 million awaits. Send copy of ID and $150 processing fee to claim.",1,email
+"New comment on your blog post: great article, very informative! Thanks for sharing.",0,email

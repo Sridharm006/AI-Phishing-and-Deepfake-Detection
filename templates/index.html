@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AEGIS AI — Threat Detection System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Exo+2:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<!-- ═══ CANVAS BACKGROUNDS ═══ -->
+<canvas id="matrix-canvas"></canvas>
+<canvas id="particle-canvas"></canvas>
+<div class="noise-overlay"></div>
+<div class="vignette"></div>
+
+<!-- ═══ BOOT SEQUENCE ═══ -->
+<div class="boot-screen" id="boot-screen">
+  <div class="boot-inner">
+    <div class="boot-logo">
+      <svg viewBox="0 0 120 140" fill="none">
+        <path d="M60 8 L108 30 L108 80 Q108 115 60 132 Q12 115 12 80 L12 30 Z" stroke="#00ff88" stroke-width="1.5" fill="rgba(0,255,136,0.03)"/>
+        <path d="M60 18 L98 36 L98 80 Q98 108 60 122 Q22 108 22 80 L22 36 Z" stroke="#00d4ff" stroke-width="1" fill="none" opacity="0.4"/>
+        <circle cx="60" cy="72" r="16" stroke="#00ff88" stroke-width="1.5" fill="none"/>
+        <path d="M52 72 L57 78 L70 63" stroke="#00ff88" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="boot-title" id="boot-title">AEGIS AI</div>
+    <div class="boot-sub">THREAT DETECTION SYSTEM v2.1</div>
+    <div class="boot-progress-wrap">
+      <div class="boot-progress-bar"><div class="boot-progress-fill" id="boot-fill"></div></div>
+      <div class="boot-status" id="boot-status">INITIALIZING CORE ENGINE...</div>
+    </div>
+    <div class="boot-log" id="boot-log"></div>
+  </div>
+</div>
+
+<!-- ═══ MAIN APP ═══ -->
+<div class="app" id="app">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <svg class="logo-shield" viewBox="0 0 40 47" fill="none">
+          <path d="M20 2L36 10L36 27Q36 38 20 44Q4 38 4 27L4 10Z" stroke="#00ff88" stroke-width="1.5" fill="rgba(0,255,136,0.04)"/>
+          <path d="M20 8L30 13L30 27Q30 35 20 39Q10 35 10 27L10 13Z" stroke="#00d4ff" stroke-width="0.8" fill="none" opacity="0.5"/>
+          <circle cx="20" cy="26" r="6" stroke="#00ff88" stroke-width="1.2" fill="none"/>
+          <path d="M17 26L19 28L24 22" stroke="#00ff88" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="logo-text">
+          <div class="logo-main">AEGIS<span class="logo-accent">AI</span></div>
+          <div class="logo-sub">THREAT &amp; PHISHING DETECTION</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="threat-meter">
+          <span class="tm-label">THREAT LEVEL</span>
+          <div class="tm-bars">
+            <div class="tm-bar b1"></div>
+            <div class="tm-bar b2"></div>
+            <div class="tm-bar b3"></div>
+            <div class="tm-bar b4"></div>
+            <div class="tm-bar b5"></div>
+          </div>
+          <span class="tm-text" id="tm-text">NOMINAL</span>
+        </div>
+        <div class="sys-status">
+          <div class="status-pulse"><div class="sp-core"></div><div class="sp-ring"></div></div>
+          <span>SYSTEM ONLINE</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Stats Bar -->
+  <section class="stats-bar">
+    <div class="container stats-grid">
+      <div class="stat-card" style="--delay:0s">
+        <div class="sc-border"></div>
+        <div class="sc-icon">📡</div>
+        <div class="sc-num" id="stat-total">{{ stats.total_scans }}</div>
+        <div class="sc-label">TOTAL SCANS</div>
+        <div class="sc-glow"></div>
+      </div>
+      <div class="stat-card danger" style="--delay:0.1s">
+        <div class="sc-border"></div>
+        <div class="sc-icon">🚨</div>
+        <div class="sc-num" id="stat-threats">{{ stats.threats_detected }}</div>
+        <div class="sc-label">THREATS FOUND</div>
+        <div class="sc-glow"></div>
+      </div>
+      <div class="stat-card warning" style="--delay:0.2s">
+        <div class="sc-border"></div>
+        <div class="sc-icon">⚡</div>
+        <div class="sc-num" id="stat-medium">{{ stats.medium_risk }}</div>
+        <div class="sc-label">SUSPICIOUS</div>
+        <div class="sc-glow"></div>
+      </div>
+      <div class="stat-card safe" style="--delay:0.3s">
+        <div class="sc-border"></div>
+        <div class="sc-icon">🛡️</div>
+        <div class="sc-num" id="stat-safe">{{ stats.safe_scans }}</div>
+        <div class="sc-label">SAFE CLEARED</div>
+        <div class="sc-glow"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="main container">
+
+    <!-- Tab Nav -->
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+        <span>Email</span>
+      </button>
+      <button class="tab-btn" data-tab="url">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <span>URL Scan</span>
+      </button>
+      <button class="tab-btn" data-tab="text">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <span>Text</span>
+      </button>
+      <button class="tab-btn" data-tab="history">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>History</span>
+      </button>
+      <button class="tab-btn ai-tab" data-tab="training">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        <span>AI Training</span>
+        {% if ml_trained %}<span class="tab-trained-badge">✓</span>{% endif %}
+      </button>
+    </nav>
+
+    <div class="content-grid">
+
+      <!-- Input Panel -->
+      <div class="input-panel panel-glass">
+
+        <!-- Email -->
+        <div class="tab-content active" id="tab-email">
+          <div class="panel-header">
+            <div class="ph-accent"></div>
+            <h2>Email Phishing Analysis</h2>
+            <p>Detect spoofing, urgency manipulation &amp; malicious URLs inside emails.</p>
+          </div>
+          <div class="form-group">
+            <label>SENDER EMAIL</label>
+            <div class="input-wrap">
+              <input type="text" id="email-sender" class="input-field" placeholder='"PayPal" &lt;support@paypa1-secure.net&gt;'>
+              <div class="if-border"></div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>SUBJECT LINE</label>
+            <div class="input-wrap">
+              <input type="text" id="email-subject" class="input-field" placeholder='URGENT: Your account will be suspended!'>
+              <div class="if-border"></div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>EMAIL BODY</label>
+            <div class="ta-wrap">
+              <textarea id="email-body" class="input-field textarea" rows="7" placeholder="Paste the full email content here..."></textarea>
+              <div class="ta-corner tl"></div><div class="ta-corner tr"></div>
+              <div class="ta-corner bl"></div><div class="ta-corner br"></div>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn-analyze" onclick="scanEmail()">
+              <div class="ba-glow"></div>
+              <span>⚡ Analyze Email</span>
+            </button>
+            <button class="btn-secondary" onclick="loadEmailExample()">Load Example</button>
+            <button class="btn-ghost" onclick="clearEmail()">Clear</button>
+          </div>
+        </div>
+
+        <!-- URL -->
+        <div class="tab-content" id="tab-url">
+          <div class="panel-header">
+            <div class="ph-accent"></div>
+            <h2>URL Threat Scanner</h2>
+            <p>Detect typosquatting, IP URLs, brand impersonation &amp; suspicious domains.</p>
+          </div>
+          <div class="form-group">
+            <label>TARGET URL</label>
+            <div class="input-wrap">
+              <input type="text" id="url-input" class="input-field" placeholder="https://enter-url-here.com">
+              <div class="if-border"></div>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn-analyze" onclick="scanURL()">
+              <div class="ba-glow"></div>
+              <span>🔍 Scan URL</span>
+            </button>
+            <button class="btn-ghost" onclick="clearURL()">Clear</button>
+          </div>
+          <div class="quick-tests">
+            <div class="qt-header">⚡ QUICK TEST VECTORS</div>
+            <div class="qt-grid">
+              <div class="qt-item safe" onclick="testURL('https://google.com')"><span class="qt-badge">SAFE</span><span>google.com</span></div>
+              <div class="qt-item danger" onclick="testURL('http://paypa1-secure.net/verify')"><span class="qt-badge">PHISH</span><span>paypa1-secure.net</span></div>
+              <div class="qt-item danger" onclick="testURL('http://192.168.1.1/bank/login')"><span class="qt-badge">DANGER</span><span>IP-based URL</span></div>
+              <div class="qt-item warning" onclick="testURL('http://bit.ly/x7k2ms')"><span class="qt-badge">CAUTION</span><span>bit.ly link</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Text -->
+        <div class="tab-content" id="tab-text">
+          <div class="panel-header">
+            <div class="ph-accent"></div>
+            <h2>Text Threat Scanner</h2>
+            <p>Scan SMS, chats &amp; documents for social engineering &amp; malware patterns.</p>
+          </div>
+          <div class="form-group">
+            <label>CONTENT TO ANALYZE</label>
+            <div class="ta-wrap">
+              <textarea id="text-input" class="input-field textarea" rows="10" placeholder="Paste any suspicious text content here..."></textarea>
+              <div class="ta-corner tl"></div><div class="ta-corner tr"></div>
+              <div class="ta-corner bl"></div><div class="ta-corner br"></div>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn-analyze" onclick="scanText()">
+              <div class="ba-glow"></div>
+              <span>🛡️ Scan Content</span>
+            </button>
+            <button class="btn-secondary" onclick="loadTextExample()">Load Example</button>
+            <button class="btn-ghost" onclick="clearText()">Clear</button>
+          </div>
+        </div>
+
+        <!-- History -->
+        <div class="tab-content" id="tab-history">
+          <div class="panel-header">
+            <div class="ph-accent"></div>
+            <h2>Scan History</h2>
+            <p>All threat analysis results from this session.</p>
+          </div>
+          <div id="history-list" class="history-list">
+            {% for item in history %}
+            <div class="history-item risk-{{ item.risk_color }}">
+              <div class="hi-left">
+                <div class="hi-type">{{ item.type }}</div>
+                <div class="hi-verdict">{{ item.verdict }}</div>
+                <div class="hi-preview">{{ item.input_preview }}</div>
+              </div>
+              <div class="hi-right">
+                <div class="hi-time">{{ item.timestamp }}</div>
+                <div class="hi-badge">{{ item.risk_level }}</div>
+              </div>
+            </div>
+            {% else %}
+            <div class="empty-state">
+              <div style="font-size:2rem;margin-bottom:12px">📭</div>
+              <div>No scans yet. Start by analyzing a threat above.</div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- AI Training Tab -->
+        <div class="tab-content" id="tab-training">
+          <div class="panel-header">
+            <div class="ph-accent" style="background:linear-gradient(to bottom,#a855f7,#00d4ff)"></div>
+            <h2 style="color:#a855f7">AI Model Training</h2>
+            <p>Train machine learning models on labeled phishing data. Uses Naive Bayes, Random Forest &amp; Logistic Regression with TF-IDF vectorization.</p>
+          </div>
+
+          <!-- Model Status -->
+          <div class="ml-status-card" id="ml-status-card">
+            <div class="mls-indicator" id="mls-indicator"></div>
+            <div class="mls-info">
+              <div class="mls-title" id="mls-title">MODELS NOT TRAINED</div>
+              <div class="mls-sub" id="mls-sub">Train models to enable AI-enhanced scanning</div>
+            </div>
+            <div class="mls-badge" id="mls-badge">OFFLINE</div>
+          </div>
+
+          <!-- Model Cards -->
+          <div class="model-cards">
+            <div class="model-card nb">
+              <div class="mc-icon">🧮</div>
+              <div class="mc-name">Naive Bayes</div>
+              <div class="mc-desc">TF-IDF + Multinomial NB. Fast &amp; accurate for text classification.</div>
+              <div class="mc-accuracy" id="mc-nb-acc">—</div>
+            </div>
+            <div class="model-card rf">
+              <div class="mc-icon">🌳</div>
+              <div class="mc-name">Random Forest</div>
+              <div class="mc-desc">100-tree ensemble. Robust against overfitting.</div>
+              <div class="mc-accuracy" id="mc-rf-acc">—</div>
+            </div>
+            <div class="model-card lr">
+              <div class="mc-icon">📉</div>
+              <div class="mc-name">Logistic Regression</div>
+              <div class="mc-desc">Linear classifier. Highly interpretable with calibrated probabilities.</div>
+              <div class="mc-accuracy" id="mc-lr-acc">—</div>
+            </div>
+            <div class="model-card ens best">
+              <div class="mc-icon">🏆</div>
+              <div class="mc-name">Ensemble</div>
+              <div class="mc-desc">Majority vote across all 3 models. Best overall accuracy.</div>
+              <div class="mc-accuracy" id="mc-ens-acc">—</div>
+            </div>
+          </div>
+
+          <!-- Training Progress -->
+          <div class="training-progress-wrap" id="training-progress-wrap" style="display:none">
+            <div class="tp-header">
+              <span class="tp-title">TRAINING IN PROGRESS</span>
+              <span class="tp-pct" id="tp-pct">0%</span>
+            </div>
+            <div class="tp-bar"><div class="tp-fill" id="tp-fill"></div></div>
+            <div class="tp-log" id="tp-log"></div>
+          </div>
+
+          <!-- Train Button -->
+          <div class="btn-row" style="margin-top:20px">
+            <button class="btn-train" id="btn-train" onclick="startTraining()">
+              <div class="ba-glow" style="background:linear-gradient(135deg,#a855f7,#00d4ff)"></div>
+              <span id="train-btn-text">🧠 Train AI Models</span>
+            </button>
+          </div>
+
+          <!-- Dataset Info -->
+          <div class="dataset-info">
+            <div class="di-header">📊 TRAINING DATASET</div>
+            <div class="di-stats">
+              <div class="dis-item"><span id="ds-total">—</span><span>Total Samples</span></div>
+              <div class="dis-item phish"><span id="ds-phish">—</span><span>Phishing</span></div>
+              <div class="dis-item legit"><span id="ds-legit">—</span><span>Legitimate</span></div>
+            </div>
+          </div>
+
+          <!-- Add Custom Sample -->
+          <div class="add-sample-wrap">
+            <div class="di-header">➕ ADD TRAINING SAMPLE</div>
+            <div class="form-group" style="margin-top:12px">
+              <label>SAMPLE TEXT / URL / EMAIL</label>
+              <div class="ta-wrap">
+                <textarea id="sample-text" class="input-field textarea" rows="3" placeholder="Enter sample text to add to training data..."></textarea>
+                <div class="ta-corner tl"></div><div class="ta-corner tr"></div>
+                <div class="ta-corner bl"></div><div class="ta-corner br"></div>
+              </div>
+            </div>
+            <div class="sample-controls">
+              <select id="sample-label" class="input-field" style="width:auto;padding:8px 14px">
+                <option value="1">🔴 Phishing / Malicious</option>
+                <option value="0">🟢 Legitimate / Safe</option>
+              </select>
+              <select id="sample-type" class="input-field" style="width:auto;padding:8px 14px">
+                <option value="text">Text</option>
+                <option value="email">Email</option>
+                <option value="url">URL</option>
+              </select>
+              <button class="btn-secondary" onclick="addSample()">Add Sample</button>
+            </div>
+          </div>
+
+        </div><!-- end AI Training tab -->
+
+      </div><!-- end input panel -->
+
+      <!-- Results Panel -->
+      <div class="results-panel panel-glass" id="results-panel">
+
+        <!-- Placeholder -->
+        <div class="results-placeholder" id="results-placeholder">
+          <div class="rp-orb">
+            <div class="rp-ring rr1"></div>
+            <div class="rp-ring rr2"></div>
+            <div class="rp-ring rr3"></div>
+            <div class="rp-center">
+              <svg viewBox="0 0 60 70" fill="none">
+                <path d="M30 4L54 16L54 38Q54 55 30 66Q6 55 6 38L6 16Z" stroke="#00ff88" stroke-width="1.2" fill="rgba(0,255,136,0.04)"/>
+                <circle cx="30" cy="38" r="10" stroke="#00ff88" stroke-width="1" fill="none"/>
+                <path d="M25 38L28 41.5L36 32" stroke="#00ff88" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <h3 class="rp-title">AWAITING TARGET</h3>
+          <p class="rp-sub">Submit a payload to initiate AI threat analysis</p>
+          <div class="rp-features">
+            <div class="rpf">✦ 50+ phishing indicators</div>
+            <div class="rpf">✦ Typosquatting detection</div>
+            <div class="rpf">✦ Real-time confidence scoring</div>
+          </div>
+        </div>
+
+        <!-- Results -->
+        <div class="results-content" id="results-content" style="display:none">
+
+          <!-- Verdict Block -->
+          <div class="verdict-block" id="verdict-block">
+            <div class="verdict-top">
+              <div class="v-icon-wrap" id="v-icon-wrap">
+                <div class="v-pulse"></div>
+                <span id="v-emoji" class="v-emoji">🔴</span>
+              </div>
+              <div class="v-text">
+                <div class="v-main" id="v-main">—</div>
+                <div class="v-meta" id="v-meta">—</div>
+              </div>
+              <div class="v-score">
+                <svg class="vs-svg" viewBox="0 0 90 90">
+                  <defs>
+                    <linearGradient id="sg" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#00ff88"/>
+                      <stop offset="100%" stop-color="#00d4ff"/>
+                    </linearGradient>
+                  </defs>
+                  <circle cx="45" cy="45" r="36" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="7"/>
+                  <circle cx="45" cy="45" r="36" fill="none" stroke="url(#sg)" stroke-width="7"
+                    stroke-dasharray="226.2" stroke-dashoffset="226.2" stroke-linecap="round"
+                    transform="rotate(-90 45 45)" id="score-arc"/>
+                </svg>
+                <div class="vs-center">
+                  <div class="vs-num" id="vs-num">0</div>
+                  <div class="vs-lbl">SCORE</div>
+                </div>
+              </div>
+            </div>
+            <div class="conf-bar-row">
+              <span class="cbr-label">AI CONFIDENCE</span>
+              <div class="cbr-track">
+                <div class="cbr-fill" id="cbr-fill"></div>
+                <div class="cbr-shimmer"></div>
+              </div>
+              <span class="cbr-pct" id="cbr-pct">0%</span>
+            </div>
+          </div>
+
+          <!-- Indicators -->
+          <div class="res-section" id="indicators-section">
+            <div class="rs-header">
+              <div class="rsh-line"></div>
+              <span class="rsh-text">THREAT INDICATORS</span>
+              <div class="rsh-line"></div>
+            </div>
+            <div class="indicator-grid" id="indicator-grid"></div>
+          </div>
+
+          <!-- Findings -->
+          <div class="res-section">
+            <div class="rs-header">
+              <div class="rsh-line"></div>
+              <span class="rsh-text">DETAILED FINDINGS</span>
+              <div class="rsh-line"></div>
+            </div>
+            <div class="findings-list" id="findings-list"></div>
+          </div>
+
+          <!-- ML Model Predictions -->
+          <div class="res-section" id="ml-predictions-section" style="display:none">
+            <div class="rs-header">
+              <div class="rsh-line"></div>
+              <span class="rsh-text">🧠 AI MODEL PREDICTIONS</span>
+              <div class="rsh-line"></div>
+            </div>
+            <div class="ml-pred-grid" id="ml-pred-grid"></div>
+            <div class="ml-ensemble-bar" id="ml-ensemble-bar">
+              <span class="meb-label">ENSEMBLE PHISHING PROBABILITY</span>
+              <div class="meb-track">
+                <div class="meb-fill" id="meb-fill"></div>
+              </div>
+              <span class="meb-pct" id="meb-pct">0%</span>
+            </div>
+          </div>
+
+          <!-- Recommendation -->
+          <div class="rec-card" id="rec-card">
+            <div class="rc-icon">🛡️</div>
+            <div class="rc-body">
+              <div class="rc-title">SECURITY RECOMMENDATION</div>
+              <div class="rc-text" id="rc-text"></div>
+            </div>
+          </div>
+
+        </div>
+      </div><!-- end results panel -->
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>AEGIS AI</span>
+      <span class="fsep">◈</span>
+      <span>AI-Powered Threat &amp; Phishing Detection</span>
+      <span class="fsep">◈</span>
+      <span>Academic Project 2024</span>
+    </div>
+  </footer>
+
+</div><!-- .app -->
+
+<!-- Toast -->
+<div class="toast" id="toast"><span id="toast-icon">⚠️</span><span id="toast-msg"></span></div>
+
+<!-- Scan Overlay -->
+<div class="scan-overlay" id="scan-overlay">
+  <div class="so-inner">
+    <div class="so-rings">
+      <div class="sor sor1"></div>
+      <div class="sor sor2"></div>
+      <div class="sor sor3"></div>
+      <div class="so-beam"></div>
+      <div class="so-dot"></div>
+    </div>
+    <div class="so-title" id="so-title">SCANNING</div>
+    <div class="so-sub" id="so-sub">Initializing detection engine...</div>
+    <div class="so-prog"><div class="sop-fill" id="sop-fill"></div></div>
+    <div class="so-log" id="so-log"></div>
+  </div>
+</div>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>

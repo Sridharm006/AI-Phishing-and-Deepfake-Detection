@@ -1,0 +1,106 @@
+{
+  "trained_at": "2026-02-27 03:12:10",
+  "total_samples": 103,
+  "train_samples": 82,
+  "test_samples": 21,
+  "phishing_samples": 53,
+  "legit_samples": 50,
+  "features": 149,
+  "best_model": "logistic_regression",
+  "results": {
+    "naive_bayes": {
+      "name": "Naive Bayes",
+      "accuracy": 80.95,
+      "precision": 73.33,
+      "recall": 100.0,
+      "f1": 84.62,
+      "cv_f1": 93.97,
+      "train_time": 0.001,
+      "confusion_matrix": {
+        "TP": 11,
+        "TN": 6,
+        "FP": 4,
+        "FN": 0
+      }
+    },
+    "random_forest": {
+      "name": "Random Forest",
+      "accuracy": 90.48,
+      "precision": 100.0,
+      "recall": 81.82,
+      "f1": 90.0,
+      "cv_f1": 84.08,
+      "train_time": 0.349,
+      "confusion_matrix": {
+        "TP": 9,
+        "TN": 10,
+        "FP": 0,
+        "FN": 2
+      }
+    },
+    "logistic_regression": {
+      "name": "Logistic Regression",
+      "accuracy": 95.24,
+      "precision": 91.67,
+      "recall": 100.0,
+      "f1": 95.65,
+      "cv_f1": 93.97,
+      "train_time": 0.003,
+      "confusion_matrix": {
+        "TP": 11,
+        "TN": 9,
+        "FP": 1,
+        "FN": 0
+      }
+    },
+    "ensemble": {
+      "name": "Ensemble (Majority Vote)",
+      "accuracy": 95.24,
+      "precision": 91.67,
+      "recall": 100.0,
+      "f1": 95.65,
+      "cv_f1": null,
+      "train_time": 0,
+      "confusion_matrix": {
+        "TP": 11,
+        "TN": 9,
+        "FP": 1,
+        "FN": 0
+      }
+    }
+  },
+  "top_phishing_words": [
+    "http",
+    "account",
+    "verify",
+    "bank",
+    "immediately",
+    "claim",
+    "secure",
+    "tk",
+    "suspended",
+    "login",
+    "card",
+    "xyz",
+    "send",
+    "restore",
+    "gift"
+  ],
+  "top_legit_words": [
+    "https",
+    "com",
+    "review",
+    "meeting",
+    "python",
+    "project",
+    "attached",
+    "hi",
+    "team",
+    "questions",
+    "report",
+    "google",
+    "ready",
+    "new",
+    "cloud"
+  ]
+}
